@@ -1,0 +1,1463 @@
+{
+  "api_under_test": "https://reqres.in",
+  "executed_by": "scripts/run_api_tests.py (Python stdlib urllib)",
+  "started_at_utc": "2026-12-17T03:57:51.000236+00:00",
+  "finished_at_utc": "2026-12-17T04:06:29.918817+00:00",
+  "total_cases": 48,
+  "passed": 32,
+  "failed": 16,
+  "pass_rate_percent": 66.7,
+  "results": [
+    {
+      "id": "API-001",
+      "endpoint": "/api/users?page=2",
+      "method": "GET",
+      "scenario": "List users, page 2",
+      "priority": "High",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 449.3,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T03:57:51.000262+00:00",
+      "response_body_preview": "{\"page\":2,\"per_page\":6,\"total\":12,\"total_pages\":2,\"data\":[{\"id\":7,\"email\":\"michael.lawson@reqres.in\",\"first_name\":\"Michael\",\"last_name\":\"Lawson\",\"avatar\":\"https://reqres.in/img/faces/7-image.jpg\"},{\"id\":8,\"email\":\"lindsay.ferguson@reqres.in\",\"first_name\":\"Lindsay\",\"last_name\":\"Ferguson\",\"avatar\":\"https://reqres.in/img/faces/8-image.jpg\"},{\"id\":9,\"email\":\"tobias.funke@reqres.in\",\"first_name\":\"Tobia",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_equals:page",
+          "passed": true,
+          "detail": "page=2 == 2: True"
+        },
+        {
+          "check": "json_equals:per_page",
+          "passed": true,
+          "detail": "per_page=6 == 6: True"
+        },
+        {
+          "check": "json_equals:total",
+          "passed": true,
+          "detail": "total=12 == 12: True"
+        },
+        {
+          "check": "json_equals:total_pages",
+          "passed": true,
+          "detail": "total_pages=2 == 2: True"
+        },
+        {
+          "check": "json_len:data",
+          "passed": true,
+          "detail": "len(data)=6 == 6: True"
+        },
+        {
+          "check": "json_equals:data.0.id",
+          "passed": true,
+          "detail": "data.0.id=7 == 7: True"
+        }
+      ]
+    },
+    {
+      "id": "API-002",
+      "endpoint": "/api/users?page=1",
+      "method": "GET",
+      "scenario": "List users, page 1 (pagination start)",
+      "priority": "High",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 453.2,
+      "attempts": 2,
+      "error": null,
+      "executed_at_utc": "2026-12-17T03:57:55.950122+00:00",
+      "response_body_preview": "{\"page\":1,\"per_page\":6,\"total\":12,\"total_pages\":2,\"data\":[{\"id\":1,\"email\":\"george.bluth@reqres.in\",\"first_name\":\"George\",\"last_name\":\"Bluth\",\"avatar\":\"https://reqres.in/img/faces/1-image.jpg\"},{\"id\":2,\"email\":\"janet.weaver@reqres.in\",\"first_name\":\"Janet\",\"last_name\":\"Weaver\",\"avatar\":\"https://reqres.in/img/faces/2-image.jpg\"},{\"id\":3,\"email\":\"emma.wong@reqres.in\",\"first_name\":\"Emma\",\"last_name\":\"W",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_equals:page",
+          "passed": true,
+          "detail": "page=1 == 1: True"
+        },
+        {
+          "check": "json_len:data",
+          "passed": true,
+          "detail": "len(data)=6 == 6: True"
+        },
+        {
+          "check": "json_equals:data.0.id",
+          "passed": true,
+          "detail": "data.0.id=1 == 1: True"
+        }
+      ]
+    },
+    {
+      "id": "API-003",
+      "endpoint": "/api/users?per_page=3",
+      "method": "GET",
+      "scenario": "Custom page size",
+      "priority": "Medium",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 496.1,
+      "attempts": 3,
+      "error": null,
+      "executed_at_utc": "2026-12-17T03:58:07.411061+00:00",
+      "response_body_preview": "{\"page\":1,\"per_page\":3,\"total\":12,\"total_pages\":4,\"data\":[{\"id\":1,\"email\":\"george.bluth@reqres.in\",\"first_name\":\"George\",\"last_name\":\"Bluth\",\"avatar\":\"https://reqres.in/img/faces/1-image.jpg\"},{\"id\":2,\"email\":\"janet.weaver@reqres.in\",\"first_name\":\"Janet\",\"last_name\":\"Weaver\",\"avatar\":\"https://reqres.in/img/faces/2-image.jpg\"},{\"id\":3,\"email\":\"emma.wong@reqres.in\",\"first_name\":\"Emma\",\"last_name\":\"W",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_equals:per_page",
+          "passed": true,
+          "detail": "per_page=3 == 3: True"
+        },
+        {
+          "check": "json_equals:total_pages",
+          "passed": true,
+          "detail": "total_pages=4 == 4: True"
+        },
+        {
+          "check": "json_len:data",
+          "passed": true,
+          "detail": "len(data)=3 == 3: True"
+        }
+      ]
+    },
+    {
+      "id": "API-004",
+      "endpoint": "/api/users?per_page=12",
+      "method": "GET",
+      "scenario": "Page size equals total records",
+      "priority": "Medium",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 441.3,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T03:58:31.516047+00:00",
+      "response_body_preview": "{\"page\":1,\"per_page\":12,\"total\":12,\"total_pages\":1,\"data\":[{\"id\":1,\"email\":\"george.bluth@reqres.in\",\"first_name\":\"George\",\"last_name\":\"Bluth\",\"avatar\":\"https://reqres.in/img/faces/1-image.jpg\"},{\"id\":2,\"email\":\"janet.weaver@reqres.in\",\"first_name\":\"Janet\",\"last_name\":\"Weaver\",\"avatar\":\"https://reqres.in/img/faces/2-image.jpg\"},{\"id\":3,\"email\":\"emma.wong@reqres.in\",\"first_name\":\"Emma\",\"last_name\":\"",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_len:data",
+          "passed": true,
+          "detail": "len(data)=12 == 12: True"
+        },
+        {
+          "check": "json_equals:total_pages",
+          "passed": true,
+          "detail": "total_pages=1 == 1: True"
+        }
+      ]
+    },
+    {
+      "id": "API-005",
+      "endpoint": "/api/users?page=99",
+      "method": "GET",
+      "scenario": "Page beyond last page (boundary)",
+      "priority": "Medium",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 492.3,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T03:58:36.457848+00:00",
+      "response_body_preview": "{\"page\":99,\"per_page\":6,\"total\":12,\"total_pages\":2,\"data\":[],\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"https://app.reqres.in/upgrade\",\"exa",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_len:data",
+          "passed": true,
+          "detail": "len(data)=0 == 0: True"
+        },
+        {
+          "check": "json_equals:total",
+          "passed": true,
+          "detail": "total=12 == 12: True"
+        }
+      ]
+    },
+    {
+      "id": "API-006",
+      "endpoint": "/api/users?page=abc",
+      "method": "GET",
+      "scenario": "Non-numeric page value (negative)",
+      "priority": "Medium",
+      "expected_status": 400,
+      "actual_status": 200,
+      "result": "FAIL",
+      "response_time_ms": 510.3,
+      "attempts": 3,
+      "error": null,
+      "executed_at_utc": "2026-12-17T03:58:41.450649+00:00",
+      "response_body_preview": "{\"page\":1,\"per_page\":6,\"total\":12,\"total_pages\":2,\"data\":[{\"id\":1,\"email\":\"george.bluth@reqres.in\",\"first_name\":\"George\",\"last_name\":\"Bluth\",\"avatar\":\"https://reqres.in/img/faces/1-image.jpg\"},{\"id\":2,\"email\":\"janet.weaver@reqres.in\",\"first_name\":\"Janet\",\"last_name\":\"Weaver\",\"avatar\":\"https://reqres.in/img/faces/2-image.jpg\"},{\"id\":3,\"email\":\"emma.wong@reqres.in\",\"first_name\":\"Emma\",\"last_name\":\"W",
+      "checks": [
+        {
+          "check": "status == 400",
+          "passed": false,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": false,
+          "detail": "error check failed: 'error'"
+        }
+      ]
+    },
+    {
+      "id": "API-007",
+      "endpoint": "/api/users?page=0",
+      "method": "GET",
+      "scenario": "Page zero (boundary)",
+      "priority": "Low",
+      "expected_status": 400,
+      "actual_status": 200,
+      "result": "FAIL",
+      "response_time_ms": 478.3,
+      "attempts": 2,
+      "error": null,
+      "executed_at_utc": "2026-12-17T03:59:05.477833+00:00",
+      "response_body_preview": "{\"page\":1,\"per_page\":6,\"total\":12,\"total_pages\":2,\"data\":[{\"id\":1,\"email\":\"george.bluth@reqres.in\",\"first_name\":\"George\",\"last_name\":\"Bluth\",\"avatar\":\"https://reqres.in/img/faces/1-image.jpg\"},{\"id\":2,\"email\":\"janet.weaver@reqres.in\",\"first_name\":\"Janet\",\"last_name\":\"Weaver\",\"avatar\":\"https://reqres.in/img/faces/2-image.jpg\"},{\"id\":3,\"email\":\"emma.wong@reqres.in\",\"first_name\":\"Emma\",\"last_name\":\"W",
+      "checks": [
+        {
+          "check": "status == 400",
+          "passed": false,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": false,
+          "detail": "error check failed: 'error'"
+        }
+      ]
+    },
+    {
+      "id": "API-008",
+      "endpoint": "/api/users?page=-1",
+      "method": "GET",
+      "scenario": "Negative page value (negative)",
+      "priority": "Low",
+      "expected_status": 400,
+      "actual_status": 200,
+      "result": "FAIL",
+      "response_time_ms": 468.3,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T03:59:16.960060+00:00",
+      "response_body_preview": "{\"page\":-1,\"per_page\":6,\"total\":12,\"total_pages\":2,\"data\":[{\"id\":1,\"email\":\"george.bluth@reqres.in\",\"first_name\":\"George\",\"last_name\":\"Bluth\",\"avatar\":\"https://reqres.in/img/faces/1-image.jpg\"},{\"id\":2,\"email\":\"janet.weaver@reqres.in\",\"first_name\":\"Janet\",\"last_name\":\"Weaver\",\"avatar\":\"https://reqres.in/img/faces/2-image.jpg\"},{\"id\":3,\"email\":\"emma.wong@reqres.in\",\"first_name\":\"Emma\",\"last_name\":\"",
+      "checks": [
+        {
+          "check": "status == 400",
+          "passed": false,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": false,
+          "detail": "error check failed: 'error'"
+        }
+      ]
+    },
+    {
+      "id": "API-009",
+      "endpoint": "/api/users",
+      "method": "GET",
+      "scenario": "List users, no query params (defaults)",
+      "priority": "High",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 525.0,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T03:59:21.928850+00:00",
+      "response_body_preview": "{\"page\":1,\"per_page\":6,\"total\":12,\"total_pages\":2,\"data\":[{\"id\":1,\"email\":\"george.bluth@reqres.in\",\"first_name\":\"George\",\"last_name\":\"Bluth\",\"avatar\":\"https://reqres.in/img/faces/1-image.jpg\"},{\"id\":2,\"email\":\"janet.weaver@reqres.in\",\"first_name\":\"Janet\",\"last_name\":\"Weaver\",\"avatar\":\"https://reqres.in/img/faces/2-image.jpg\"},{\"id\":3,\"email\":\"emma.wong@reqres.in\",\"first_name\":\"Emma\",\"last_name\":\"W",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_equals:page",
+          "passed": true,
+          "detail": "page=1 == 1: True"
+        },
+        {
+          "check": "json_equals:per_page",
+          "passed": true,
+          "detail": "per_page=6 == 6: True"
+        }
+      ]
+    },
+    {
+      "id": "API-010",
+      "endpoint": "/api/users/2",
+      "method": "GET",
+      "scenario": "Get single user by valid ID",
+      "priority": "High",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 415.9,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T03:59:26.954312+00:00",
+      "response_body_preview": "{\"data\":{\"id\":2,\"email\":\"janet.weaver@reqres.in\",\"first_name\":\"Janet\",\"last_name\":\"Weaver\",\"avatar\":\"https://reqres.in/img/faces/2-image.jpg\"},\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"doc",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_equals:data.id",
+          "passed": true,
+          "detail": "data.id=2 == 2: True"
+        },
+        {
+          "check": "json_equals:data.email",
+          "passed": true,
+          "detail": "data.email='janet.weaver@reqres.in' == 'janet.weaver@reqres.in': True"
+        },
+        {
+          "check": "json_exists:data.first_name",
+          "passed": true,
+          "detail": "data.first_name exists ('Janet')"
+        },
+        {
+          "check": "json_exists:data.last_name",
+          "passed": true,
+          "detail": "data.last_name exists ('Weaver')"
+        },
+        {
+          "check": "json_exists:data.avatar",
+          "passed": true,
+          "detail": "data.avatar exists ('https://reqres.in/img/faces/2-image.jpg')"
+        }
+      ]
+    },
+    {
+      "id": "API-011",
+      "endpoint": "/api/users/1",
+      "method": "GET",
+      "scenario": "Schema & data-type validation of user object",
+      "priority": "High",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 528.8,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:05:41.287917+00:00",
+      "response_body_preview": "{\"data\":{\"id\":1,\"email\":\"george.bluth@reqres.in\",\"first_name\":\"George\",\"last_name\":\"Bluth\",\"avatar\":\"https://reqres.in/img/faces/1-image.jpg\"},\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"doc",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_type:data.id",
+          "passed": true,
+          "detail": "data.id type int == int: True"
+        },
+        {
+          "check": "json_matches:data.email",
+          "passed": true,
+          "detail": "data.email='george.bluth@reqres.in' matches pattern: True"
+        },
+        {
+          "check": "json_type:data.first_name",
+          "passed": true,
+          "detail": "data.first_name type str == str: True"
+        },
+        {
+          "check": "json_matches:data.avatar",
+          "passed": true,
+          "detail": "data.avatar='https://reqres.in/img/faces/1-image.jpg' matches pattern: True"
+        }
+      ]
+    },
+    {
+      "id": "API-012",
+      "endpoint": "/api/users/2",
+      "method": "GET",
+      "scenario": "Response headers on success",
+      "priority": "Medium",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 494.0,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:00:13.846743+00:00",
+      "response_body_preview": "{\"data\":{\"id\":2,\"email\":\"janet.weaver@reqres.in\",\"first_name\":\"Janet\",\"last_name\":\"Weaver\",\"avatar\":\"https://reqres.in/img/faces/2-image.jpg\"},\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"doc",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "header_contains:Content-Type",
+          "passed": true,
+          "detail": "Content-Type='application/json; charset=utf-8' contains 'application/json': True"
+        },
+        {
+          "check": "header_contains:Access-Control-Allow-Origin",
+          "passed": true,
+          "detail": "Access-Control-Allow-Origin='*' contains '*': True"
+        }
+      ]
+    },
+    {
+      "id": "API-013",
+      "endpoint": "/api/users/23",
+      "method": "GET",
+      "scenario": "Non-existent user ID (negative)",
+      "priority": "High",
+      "expected_status": 404,
+      "actual_status": 404,
+      "result": "PASS",
+      "response_time_ms": 493.0,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:00:18.841169+00:00",
+      "response_body_preview": "{}",
+      "checks": [
+        {
+          "check": "status == 404",
+          "passed": true,
+          "detail": "actual status 404"
+        },
+        {
+          "check": "body_empty_or_no_data:",
+          "passed": true,
+          "detail": "no resource data returned: True"
+        }
+      ]
+    },
+    {
+      "id": "API-014",
+      "endpoint": "/api/users/0",
+      "method": "GET",
+      "scenario": "User ID zero (boundary)",
+      "priority": "Medium",
+      "expected_status": 404,
+      "actual_status": 404,
+      "result": "PASS",
+      "response_time_ms": 528.8,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:00:23.834591+00:00",
+      "response_body_preview": "{}",
+      "checks": [
+        {
+          "check": "status == 404",
+          "passed": true,
+          "detail": "actual status 404"
+        },
+        {
+          "check": "body_empty_or_no_data:",
+          "passed": true,
+          "detail": "no resource data returned: True"
+        }
+      ]
+    },
+    {
+      "id": "API-015",
+      "endpoint": "/api/users/-1",
+      "method": "GET",
+      "scenario": "Negative user ID (negative)",
+      "priority": "Medium",
+      "expected_status": 404,
+      "actual_status": 404,
+      "result": "PASS",
+      "response_time_ms": 450.1,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:00:28.863745+00:00",
+      "response_body_preview": "{}",
+      "checks": [
+        {
+          "check": "status == 404",
+          "passed": true,
+          "detail": "actual status 404"
+        },
+        {
+          "check": "body_empty_or_no_data:",
+          "passed": true,
+          "detail": "no resource data returned: True"
+        }
+      ]
+    },
+    {
+      "id": "API-016",
+      "endpoint": "/api/users/abc",
+      "method": "GET",
+      "scenario": "Non-numeric user ID (negative)",
+      "priority": "Medium",
+      "expected_status": 404,
+      "actual_status": 404,
+      "result": "PASS",
+      "response_time_ms": 616.3,
+      "attempts": 2,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:00:33.814261+00:00",
+      "response_body_preview": "{}",
+      "checks": [
+        {
+          "check": "status == 404",
+          "passed": true,
+          "detail": "actual status 404"
+        },
+        {
+          "check": "body_empty_or_no_data:",
+          "passed": true,
+          "detail": "no resource data returned: True"
+        }
+      ]
+    },
+    {
+      "id": "API-017",
+      "endpoint": "/api/unknown",
+      "method": "GET",
+      "scenario": "List resource (colours) collection",
+      "priority": "Low",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 465.9,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:00:45.597513+00:00",
+      "response_body_preview": "{\"page\":1,\"per_page\":6,\"total\":12,\"total_pages\":2,\"data\":[{\"id\":1,\"name\":\"cerulean\",\"year\":2000,\"color\":\"#98B2D1\",\"pantone_value\":\"15-4020\"},{\"id\":2,\"name\":\"fuchsia rose\",\"year\":2001,\"color\":\"#C74375\",\"pantone_value\":\"17-2031\"},{\"id\":3,\"name\":\"true red\",\"year\":2002,\"color\":\"#BF1932\",\"pantone_value\":\"19-1664\"},{\"id\":4,\"name\":\"aqua sky\",\"year\":2003,\"color\":\"#7BC4C4\",\"pantone_value\":\"14-4811\"},{\"id\":",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_equals:data.0.name",
+          "passed": true,
+          "detail": "data.0.name='cerulean' == 'cerulean': True"
+        },
+        {
+          "check": "json_equals:data.0.year",
+          "passed": true,
+          "detail": "data.0.year=2000 == 2000: True"
+        }
+      ]
+    },
+    {
+      "id": "API-018",
+      "endpoint": "/api/unknown/2",
+      "method": "GET",
+      "scenario": "Get single resource by ID",
+      "priority": "Low",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 444.5,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:00:50.563950+00:00",
+      "response_body_preview": "{\"data\":{\"id\":2,\"name\":\"fuchsia rose\",\"year\":2001,\"color\":\"#C74375\",\"pantone_value\":\"17-2031\"},\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"h",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_equals:data.name",
+          "passed": true,
+          "detail": "data.name='fuchsia rose' == 'fuchsia rose': True"
+        },
+        {
+          "check": "json_equals:data.color",
+          "passed": true,
+          "detail": "data.color='#C74375' == '#C74375': True"
+        },
+        {
+          "check": "json_equals:data.pantone_value",
+          "passed": true,
+          "detail": "data.pantone_value='17-2031' == '17-2031': True"
+        }
+      ]
+    },
+    {
+      "id": "API-019",
+      "endpoint": "/api/unknown/23",
+      "method": "GET",
+      "scenario": "Non-existent resource ID (negative)",
+      "priority": "Medium",
+      "expected_status": 404,
+      "actual_status": 404,
+      "result": "PASS",
+      "response_time_ms": 524.0,
+      "attempts": 2,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:00:55.508884+00:00",
+      "response_body_preview": "{}",
+      "checks": [
+        {
+          "check": "status == 404",
+          "passed": true,
+          "detail": "actual status 404"
+        },
+        {
+          "check": "body_empty_or_no_data:",
+          "passed": true,
+          "detail": "no resource data returned: True"
+        }
+      ]
+    },
+    {
+      "id": "API-020",
+      "endpoint": "/api/users?delay=2",
+      "method": "GET",
+      "scenario": "Delayed response handling",
+      "priority": "Low",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 2449.6,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:01:06.966041+00:00",
+      "response_body_preview": "{\"page\":1,\"per_page\":6,\"total\":12,\"total_pages\":2,\"data\":[{\"id\":1,\"email\":\"george.bluth@reqres.in\",\"first_name\":\"George\",\"last_name\":\"Bluth\",\"avatar\":\"https://reqres.in/img/faces/1-image.jpg\"},{\"id\":2,\"email\":\"janet.weaver@reqres.in\",\"first_name\":\"Janet\",\"last_name\":\"Weaver\",\"avatar\":\"https://reqres.in/img/faces/2-image.jpg\"},{\"id\":3,\"email\":\"emma.wong@reqres.in\",\"first_name\":\"Emma\",\"last_name\":\"W",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_exists:data",
+          "passed": true,
+          "detail": "data exists ([{'id': 1, 'email': 'george.bluth@reqres.in', 'first_name': )"
+        },
+        {
+          "check": "response_time_lt:",
+          "passed": true,
+          "detail": "response time 2450 ms < 8000 ms: True"
+        }
+      ]
+    },
+    {
+      "id": "API-021",
+      "endpoint": "/api/users",
+      "method": "POST",
+      "scenario": "Create user with valid data",
+      "priority": "High",
+      "expected_status": 201,
+      "actual_status": 201,
+      "result": "PASS",
+      "response_time_ms": 550.1,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:01:13.916152+00:00",
+      "response_body_preview": "{\"name\":\"Rahul Sureddi\",\"job\":\"QA Engineer\",\"id\":\"373\",\"createdAt\":\"2026-12-17T04:01:15.296Z\",\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"ht",
+      "checks": [
+        {
+          "check": "status == 201",
+          "passed": true,
+          "detail": "actual status 201"
+        },
+        {
+          "check": "json_equals:name",
+          "passed": true,
+          "detail": "name='Rahul Sureddi' == 'Rahul Sureddi': True"
+        },
+        {
+          "check": "json_equals:job",
+          "passed": true,
+          "detail": "job='QA Engineer' == 'QA Engineer': True"
+        },
+        {
+          "check": "json_exists:id",
+          "passed": true,
+          "detail": "id exists ('373')"
+        },
+        {
+          "check": "json_exists:createdAt",
+          "passed": true,
+          "detail": "createdAt exists ('2026-12-17T04:01:15.296Z')"
+        }
+      ]
+    },
+    {
+      "id": "API-022",
+      "endpoint": "/api/users",
+      "method": "POST",
+      "scenario": "Create user with empty body (negative)",
+      "priority": "High",
+      "expected_status": 400,
+      "actual_status": 201,
+      "result": "FAIL",
+      "response_time_ms": 513.7,
+      "attempts": 3,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:01:18.966775+00:00",
+      "response_body_preview": "{\"id\":\"496\",\"createdAt\":\"2026-12-17T04:01:39.298Z\",\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"https://app.reqres.in/upgrade\",\"example_url\":",
+      "checks": [
+        {
+          "check": "status == 400",
+          "passed": false,
+          "detail": "actual status 201"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": false,
+          "detail": "error check failed: 'error'"
+        }
+      ]
+    },
+    {
+      "id": "API-023",
+      "endpoint": "/api/users",
+      "method": "POST",
+      "scenario": "Create user with blank strings (negative)",
+      "priority": "Medium",
+      "expected_status": 400,
+      "actual_status": 201,
+      "result": "FAIL",
+      "response_time_ms": 454.6,
+      "attempts": 2,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:01:42.940491+00:00",
+      "response_body_preview": "{\"name\":\"\",\"job\":\"\",\"id\":\"636\",\"createdAt\":\"2026-12-17T04:01:50.710Z\",\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"https://app.reqres.in/upgr",
+      "checks": [
+        {
+          "check": "status == 400",
+          "passed": false,
+          "detail": "actual status 201"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": false,
+          "detail": "error check failed: 'error'"
+        }
+      ]
+    },
+    {
+      "id": "API-024",
+      "endpoint": "/api/users",
+      "method": "POST",
+      "scenario": "Create user missing job field (negative)",
+      "priority": "Medium",
+      "expected_status": 400,
+      "actual_status": 201,
+      "result": "FAIL",
+      "response_time_ms": 435.3,
+      "attempts": 2,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:01:54.348160+00:00",
+      "response_body_preview": "{\"name\":\"Rahul\",\"id\":\"689\",\"createdAt\":\"2026-12-17T04:02:02.248Z\",\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"https://app.reqres.in/upgrade\"",
+      "checks": [
+        {
+          "check": "status == 400",
+          "passed": false,
+          "detail": "actual status 201"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": false,
+          "detail": "error check failed: 'error'"
+        }
+      ]
+    },
+    {
+      "id": "API-025",
+      "endpoint": "/api/users",
+      "method": "POST",
+      "scenario": "Create user with wrong data types (negative)",
+      "priority": "Medium",
+      "expected_status": 400,
+      "actual_status": 201,
+      "result": "FAIL",
+      "response_time_ms": 464.4,
+      "attempts": 3,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:05:46.317627+00:00",
+      "response_body_preview": "{\"name\":123,\"job\":true,\"id\":\"431\",\"createdAt\":\"2026-12-17T04:06:06.893Z\",\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"https://app.reqres.in/u",
+      "checks": [
+        {
+          "check": "status == 400",
+          "passed": false,
+          "detail": "actual status 201"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": false,
+          "detail": "error check failed: 'error'"
+        }
+      ]
+    },
+    {
+      "id": "API-026",
+      "endpoint": "/api/users",
+      "method": "POST",
+      "scenario": "Create user with very long name (boundary)",
+      "priority": "Low",
+      "expected_status": 400,
+      "actual_status": 201,
+      "result": "FAIL",
+      "response_time_ms": 421.7,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:02:47.878228+00:00",
+      "response_body_preview": "{\"name\":\"RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "checks": [
+        {
+          "check": "status == 400",
+          "passed": false,
+          "detail": "actual status 201"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": false,
+          "detail": "error check failed: 'error'"
+        }
+      ]
+    },
+    {
+      "id": "API-027",
+      "endpoint": "/api/users",
+      "method": "POST",
+      "scenario": "Malformed JSON body (negative)",
+      "priority": "High",
+      "expected_status": 400,
+      "actual_status": 400,
+      "result": "PASS",
+      "response_time_ms": 444.2,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:02:52.800355+00:00",
+      "response_body_preview": "{\"error\":\"invalid_json\",\"message\":\"The request body contains invalid JSON.\",\"details\":\"Expected property name or '}' in JSON at position 1\",\"action\":\"Send well-formed JSON with Content-Type: application/json. If you meant form data, set the correct Content-Type.\",\"docs_url\":\"https://reqres.in/documentation#requests\",\"example\":\"curl -X POST https://reqres.in/api/users \\\\ \\n  -H \\\"Content-Type: appl",
+      "checks": [
+        {
+          "check": "status == 400",
+          "passed": true,
+          "detail": "actual status 400"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": true,
+          "detail": "error exists ('invalid_json')"
+        }
+      ]
+    },
+    {
+      "id": "API-028",
+      "endpoint": "/api/users",
+      "method": "POST",
+      "scenario": "Wrong Content-Type (negative)",
+      "priority": "Medium",
+      "expected_status": 415,
+      "actual_status": 201,
+      "result": "FAIL",
+      "response_time_ms": 599.1,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:02:57.745042+00:00",
+      "response_body_preview": "{\"id\":\"142\",\"createdAt\":\"2026-12-17T04:02:59.187Z\",\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"https://app.reqres.in/upgrade\",\"example_url\":",
+      "checks": [
+        {
+          "check": "status == 415",
+          "passed": false,
+          "detail": "actual status 201"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": false,
+          "detail": "error check failed: 'error'"
+        }
+      ]
+    },
+    {
+      "id": "API-029",
+      "endpoint": "/api/users/2",
+      "method": "PUT",
+      "scenario": "Full update of existing user",
+      "priority": "High",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 422.4,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:03:02.844537+00:00",
+      "response_body_preview": "{\"name\":\"Rahul Sureddi\",\"job\":\"Senior QA Engineer\",\"updatedAt\":\"2026-12-17T04:03:04.120Z\",\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"https:",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_equals:name",
+          "passed": true,
+          "detail": "name='Rahul Sureddi' == 'Rahul Sureddi': True"
+        },
+        {
+          "check": "json_equals:job",
+          "passed": true,
+          "detail": "job='Senior QA Engineer' == 'Senior QA Engineer': True"
+        },
+        {
+          "check": "json_exists:updatedAt",
+          "passed": true,
+          "detail": "updatedAt exists ('2026-12-17T04:03:04.120Z')"
+        }
+      ]
+    },
+    {
+      "id": "API-030",
+      "endpoint": "/api/users/2",
+      "method": "PATCH",
+      "scenario": "Partial update of existing user",
+      "priority": "High",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 620.3,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:03:07.767379+00:00",
+      "response_body_preview": "{\"job\":\"Automation Tester\",\"updatedAt\":\"2026-12-17T04:03:09.227Z\",\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"https://app.reqres.in/upgrade\"",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_equals:job",
+          "passed": true,
+          "detail": "job='Automation Tester' == 'Automation Tester': True"
+        },
+        {
+          "check": "json_exists:updatedAt",
+          "passed": true,
+          "detail": "updatedAt exists ('2026-12-17T04:03:09.227Z')"
+        }
+      ]
+    },
+    {
+      "id": "API-031",
+      "endpoint": "/api/users/999",
+      "method": "PUT",
+      "scenario": "Update non-existent user (negative)",
+      "priority": "High",
+      "expected_status": 404,
+      "actual_status": 200,
+      "result": "FAIL",
+      "response_time_ms": 543.4,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:03:12.888216+00:00",
+      "response_body_preview": "{\"name\":\"Ghost\",\"job\":\"Nobody\",\"updatedAt\":\"2026-12-17T04:03:14.289Z\",\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"https://app.reqres.in/upgr",
+      "checks": [
+        {
+          "check": "status == 404",
+          "passed": false,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "body_empty_or_no_data:",
+          "passed": true,
+          "detail": "no resource data returned: True"
+        }
+      ]
+    },
+    {
+      "id": "API-032",
+      "endpoint": "/api/users/999",
+      "method": "PATCH",
+      "scenario": "Partial-update non-existent user (negative)",
+      "priority": "Medium",
+      "expected_status": 404,
+      "actual_status": 200,
+      "result": "FAIL",
+      "response_time_ms": 533.3,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:03:17.932181+00:00",
+      "response_body_preview": "{\"job\":\"Nobody\",\"updatedAt\":\"2026-12-17T04:03:19.321Z\",\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"https://app.reqres.in/upgrade\",\"example_u",
+      "checks": [
+        {
+          "check": "status == 404",
+          "passed": false,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "body_empty_or_no_data:",
+          "passed": true,
+          "detail": "no resource data returned: True"
+        }
+      ]
+    },
+    {
+      "id": "API-033",
+      "endpoint": "/api/users/2",
+      "method": "DELETE",
+      "scenario": "Delete existing user",
+      "priority": "High",
+      "expected_status": 204,
+      "actual_status": 204,
+      "result": "PASS",
+      "response_time_ms": 448.5,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:03:22.965939+00:00",
+      "response_body_preview": "",
+      "checks": [
+        {
+          "check": "status == 204",
+          "passed": true,
+          "detail": "actual status 204"
+        },
+        {
+          "check": "body_empty:",
+          "passed": true,
+          "detail": "body empty: True (len=0)"
+        }
+      ]
+    },
+    {
+      "id": "API-034",
+      "endpoint": "/api/users/999",
+      "method": "DELETE",
+      "scenario": "Delete non-existent user (negative)",
+      "priority": "Medium",
+      "expected_status": 404,
+      "actual_status": 204,
+      "result": "FAIL",
+      "response_time_ms": 608.6,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:03:27.914864+00:00",
+      "response_body_preview": "",
+      "checks": [
+        {
+          "check": "status == 404",
+          "passed": false,
+          "detail": "actual status 204"
+        },
+        {
+          "check": "body_empty_or_no_data:",
+          "passed": true,
+          "detail": "no resource data returned: True"
+        }
+      ]
+    },
+    {
+      "id": "API-035",
+      "endpoint": "/api/users/2",
+      "method": "POST",
+      "scenario": "Unsupported method on user resource (negative)",
+      "priority": "Medium",
+      "expected_status": 405,
+      "actual_status": 201,
+      "result": "FAIL",
+      "response_time_ms": 460.8,
+      "attempts": 3,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:06:10.527183+00:00",
+      "response_body_preview": "{\"name\":\"x\",\"id\":\"953\",\"createdAt\":\"2026-12-17T04:06:30.765Z\",\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"https://app.reqres.in/upgrade\",\"ex",
+      "checks": [
+        {
+          "check": "status == 405",
+          "passed": false,
+          "detail": "actual status 201"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": false,
+          "detail": "error check failed: 'error'"
+        }
+      ]
+    },
+    {
+      "id": "API-036",
+      "endpoint": "/api/register",
+      "method": "POST",
+      "scenario": "Register with valid defined user",
+      "priority": "High",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 517.8,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:04:15.024481+00:00",
+      "response_body_preview": "{\"id\":4,\"token\":\"QpwL5tke4Pnpja7X4\",\"support\":{\"url\":\"https://reqres.in/go/clerk?v=rb\",\"text\":\"Add sign-in and sign-up to your app without building the forms yourself. Start with Clerk.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"https://app.reqres.in/upgrade\",\"example_url\":\"https://reqres.in/docs#example-app\",\"variant\":\"key_v1\",\"messa",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_type:id",
+          "passed": true,
+          "detail": "id type int == int: True"
+        },
+        {
+          "check": "json_exists:token",
+          "passed": true,
+          "detail": "token exists ('QpwL5tke4Pnpja7X4')"
+        }
+      ]
+    },
+    {
+      "id": "API-037",
+      "endpoint": "/api/register",
+      "method": "POST",
+      "scenario": "Register without password (negative)",
+      "priority": "High",
+      "expected_status": 400,
+      "actual_status": 400,
+      "result": "PASS",
+      "response_time_ms": 523.2,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:04:20.042778+00:00",
+      "response_body_preview": "{\"error\":\"Missing password\"}",
+      "checks": [
+        {
+          "check": "status == 400",
+          "passed": true,
+          "detail": "actual status 400"
+        },
+        {
+          "check": "json_equals:error",
+          "passed": true,
+          "detail": "error='Missing password' == 'Missing password': True"
+        }
+      ]
+    },
+    {
+      "id": "API-038",
+      "endpoint": "/api/register",
+      "method": "POST",
+      "scenario": "Register with undefined email (negative)",
+      "priority": "Medium",
+      "expected_status": 400,
+      "actual_status": 400,
+      "result": "PASS",
+      "response_time_ms": 526.0,
+      "attempts": 2,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:04:25.066317+00:00",
+      "response_body_preview": "{\"error\":\"Note: Only defined users succeed registration\"}",
+      "checks": [
+        {
+          "check": "status == 400",
+          "passed": true,
+          "detail": "actual status 400"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": true,
+          "detail": "error exists ('Note: Only defined users succeed registration')"
+        }
+      ]
+    },
+    {
+      "id": "API-039",
+      "endpoint": "/api/login",
+      "method": "POST",
+      "scenario": "Login with valid credentials",
+      "priority": "High",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 520.8,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:04:36.622483+00:00",
+      "response_body_preview": "{\"token\":\"QpwL5tke4Pnpja7X4\",\"support\":{\"url\":\"https://reqres.in/go/clerk?v=la\",\"text\":\"Prototyping a login flow? Add real sign-in with Clerk.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"https://app.reqres.in/upgrade\",\"example_url\":\"https://reqres.in/docs#example-app\",\"variant\":\"key_v1\",\"message\":\"You are on the shared demo (no persona",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_exists:token",
+          "passed": true,
+          "detail": "token exists ('QpwL5tke4Pnpja7X4')"
+        }
+      ]
+    },
+    {
+      "id": "API-040",
+      "endpoint": "/api/login",
+      "method": "POST",
+      "scenario": "Login without password (negative)",
+      "priority": "High",
+      "expected_status": 400,
+      "actual_status": 400,
+      "result": "PASS",
+      "response_time_ms": 447.8,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:04:41.643756+00:00",
+      "response_body_preview": "{\"error\":\"Missing password\"}",
+      "checks": [
+        {
+          "check": "status == 400",
+          "passed": true,
+          "detail": "actual status 400"
+        },
+        {
+          "check": "json_equals:error",
+          "passed": true,
+          "detail": "error='Missing password' == 'Missing password': True"
+        }
+      ]
+    },
+    {
+      "id": "API-041",
+      "endpoint": "/api/login",
+      "method": "POST",
+      "scenario": "Login with wrong password (auth negative)",
+      "priority": "High",
+      "expected_status": 401,
+      "actual_status": 200,
+      "result": "FAIL",
+      "response_time_ms": 326.6,
+      "attempts": 2,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:04:46.591946+00:00",
+      "response_body_preview": "{\"token\":\"QpwL5tke4Pnpja7X4\",\"support\":{\"url\":\"https://reqres.in/go/clerk?v=la\",\"text\":\"Prototyping a login flow? Add real sign-in with Clerk.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"docs_url\":\"https://reqres.in/docs\",\"upgrade_url\":\"https://app.reqres.in/upgrade\",\"example_url\":\"https://reqres.in/docs#example-app\",\"variant\":\"key_v1\",\"message\":\"You are on the shared demo (no persona",
+      "checks": [
+        {
+          "check": "status == 401",
+          "passed": false,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": false,
+          "detail": "error check failed: 'error'"
+        }
+      ]
+    },
+    {
+      "id": "API-042",
+      "endpoint": "/api/login",
+      "method": "POST",
+      "scenario": "Login with unknown email (auth negative)",
+      "priority": "High",
+      "expected_status": 400,
+      "actual_status": 400,
+      "result": "PASS",
+      "response_time_ms": 492.0,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:04:58.082146+00:00",
+      "response_body_preview": "{\"error\":\"user not found\"}",
+      "checks": [
+        {
+          "check": "status == 400",
+          "passed": true,
+          "detail": "actual status 400 (400/401 both acceptable)"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": true,
+          "detail": "error exists ('user not found')"
+        }
+      ]
+    },
+    {
+      "id": "API-043",
+      "endpoint": "/api/login",
+      "method": "POST",
+      "scenario": "Login with malformed email (negative)",
+      "priority": "Medium",
+      "expected_status": 400,
+      "actual_status": 400,
+      "result": "PASS",
+      "response_time_ms": 491.2,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:05:03.074475+00:00",
+      "response_body_preview": "{\"error\":\"user not found\"}",
+      "checks": [
+        {
+          "check": "status == 400",
+          "passed": true,
+          "detail": "actual status 400"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": true,
+          "detail": "error exists ('user not found')"
+        }
+      ]
+    },
+    {
+      "id": "API-044",
+      "endpoint": "/api/users/2",
+      "method": "GET",
+      "scenario": "Invalid bearer token handling (auth)",
+      "priority": "Medium",
+      "expected_status": 401,
+      "actual_status": 401,
+      "result": "PASS",
+      "response_time_ms": 378.5,
+      "attempts": 2,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:05:08.066105+00:00",
+      "response_body_preview": "{\"error\":\"missing_api_key\",\"message\":\"The x-api-key header is required for this endpoint.\",\"hint\":\"You sent a Bearer token but /api/* endpoints require x-api-key. Bearer tokens are for /app/* endpoints (app user access to scoped data).\",\"next_steps\":[\"For admin operations: add x-api-key header instead of Bearer\",\"For app user data access: use /app/collections/:slug/records with your Bearer token\",",
+      "checks": [
+        {
+          "check": "status == 401",
+          "passed": true,
+          "detail": "actual status 401"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": true,
+          "detail": "error exists ('missing_api_key')"
+        }
+      ]
+    },
+    {
+      "id": "API-045",
+      "endpoint": "/api/nonexistent-endpoint",
+      "method": "GET",
+      "scenario": "Unknown endpoint (negative)",
+      "priority": "Medium",
+      "expected_status": 404,
+      "actual_status": 401,
+      "result": "FAIL",
+      "response_time_ms": 430.7,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:05:19.456448+00:00",
+      "response_body_preview": "{\"error\":\"missing_api_key\",\"message\":\"The x-api-key header is required for this endpoint.\",\"hint\":\"Send x-api-key for admin calls (/api/*) or Authorization: Bearer <token> for app-user calls (/app/*).\",\"next_steps\":[\"No account? POST https://reqres.in/api/projects/sandbox (no auth, no signup) returns a working project with keys in one call\",\"Or sign in at app.reqres.in/api-keys to get your key\",\"A",
+      "checks": [
+        {
+          "check": "status == 404",
+          "passed": false,
+          "detail": "actual status 401"
+        },
+        {
+          "check": "json_exists:error",
+          "passed": true,
+          "detail": "error exists ('missing_api_key')"
+        }
+      ]
+    },
+    {
+      "id": "API-046",
+      "endpoint": "/api/users",
+      "method": "OPTIONS",
+      "scenario": "CORS preflight request",
+      "priority": "Low",
+      "expected_status": 204,
+      "actual_status": 204,
+      "result": "PASS",
+      "response_time_ms": 513.7,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:05:24.387661+00:00",
+      "response_body_preview": "",
+      "checks": [
+        {
+          "check": "status == 204",
+          "passed": true,
+          "detail": "actual status 204"
+        },
+        {
+          "check": "header_contains:Access-Control-Allow-Origin",
+          "passed": true,
+          "detail": "Access-Control-Allow-Origin='*' contains '*': True"
+        }
+      ]
+    },
+    {
+      "id": "API-047",
+      "endpoint": "/api/users/2",
+      "method": "GET",
+      "scenario": "Persistence check after DELETE (state)",
+      "priority": "Medium",
+      "expected_status": 404,
+      "actual_status": 200,
+      "result": "FAIL",
+      "response_time_ms": 432.4,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:05:29.401686+00:00",
+      "response_body_preview": "{\"data\":{\"id\":2,\"email\":\"janet.weaver@reqres.in\",\"first_name\":\"Janet\",\"last_name\":\"Weaver\",\"avatar\":\"https://reqres.in/img/faces/2-image.jpg\"},\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"doc",
+      "checks": [
+        {
+          "check": "status == 404",
+          "passed": false,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "body_empty_or_no_data:",
+          "passed": false,
+          "detail": "no resource data returned: False"
+        }
+      ]
+    },
+    {
+      "id": "API-048",
+      "endpoint": "/api/users/2",
+      "method": "GET",
+      "scenario": "Response time sanity (performance smoke)",
+      "priority": "Low",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS",
+      "response_time_ms": 497.0,
+      "attempts": 1,
+      "error": null,
+      "executed_at_utc": "2026-12-17T04:05:34.334528+00:00",
+      "response_body_preview": "{\"data\":{\"id\":2,\"email\":\"janet.weaver@reqres.in\",\"first_name\":\"Janet\",\"last_name\":\"Weaver\",\"avatar\":\"https://reqres.in/img/faces/2-image.jpg\"},\"support\":{\"url\":\"https://reqres.in/go/clerk?v=api\",\"text\":\"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\"sponsored_by\":\"Clerk\"},\"_meta\":{\"powered_by\":\"ReqRes\",\"doc",
+      "checks": [
+        {
+          "check": "status == 200",
+          "passed": true,
+          "detail": "actual status 200"
+        },
+        {
+          "check": "response_time_lt:",
+          "passed": true,
+          "detail": "response time 497 ms < 3000 ms: True"
+        }
+      ]
+    }
+  ]
+}

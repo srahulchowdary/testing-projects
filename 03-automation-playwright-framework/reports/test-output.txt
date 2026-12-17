@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/hatch/workspace/testing-projects/03-automation-playwright-framework
+configfile: pytest.ini
+testpaths: tests
+plugins: metadata-3.1.1, html-4.2.0
+collected 20 items
+
+tests/test_cart.py ....                                                  [ 20%]
+tests/test_checkout.py ....                                              [ 40%]
+tests/test_inventory.py .....                                            [ 65%]
+tests/test_login.py .......                                              [100%]
+
+- generated xml file: /home/hatch/workspace/testing-projects/03-automation-playwright-framework/reports/junit.xml -
+- Generated html report: file:///home/hatch/workspace/testing-projects/03-automation-playwright-framework/reports/report.html -
+============================= 20 passed in 10.13s ==============================

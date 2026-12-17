@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/hatch/workspace/testing-projects/04-f1-telemetry-data-testing/.venv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.3', 'Platform': 'Linux-7.0.0-57-generic-x86_64-with-glibc2.39', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'metadata': '3.1.1', 'html': '4.2.0'}}
+rootdir: /home/hatch/workspace/testing-projects/04-f1-telemetry-data-testing
+configfile: pytest.ini
+testpaths: tests
+plugins: metadata-3.1.1, html-4.2.0
+collecting ... collected 36 items
+
+tests/test_jolpica.py::test_standings_positions_sequential PASSED        [  2%]
+tests/test_jolpica.py::test_standings_points_monotonic PASSED            [  5%]
+tests/test_jolpica.py::test_championship_points_recalculation PASSED     [  8%]
+tests/test_jolpica.py::test_wins_match_race_results PASSED               [ 11%]
+tests/test_jolpica.py::test_constructor_points_recalculation PASSED      [ 13%]
+tests/test_jolpica.py::test_season_structure PASSED                      [ 16%]
+tests/test_jolpica.py::test_points_values_are_valid_f1_scores PASSED     [ 19%]
+tests/test_jolpica.py::test_every_race_has_a_winner PASSED               [ 22%]
+tests/test_jolpica.py::test_jolpica_invalid_parameters_return_empty_200[probe_jolpica_invalid_season] PASSED [ 25%]
+tests/test_jolpica.py::test_jolpica_invalid_parameters_return_empty_200[probe_jolpica_future_season] PASSED [ 27%]
+tests/test_jolpica.py::test_jolpica_invalid_parameters_return_empty_200[probe_jolpica_invalid_driver] PASSED [ 30%]
+tests/test_jolpica.py::test_jolpica_invalid_parameters_return_empty_200[probe_jolpica_invalid_round] PASSED [ 33%]
+tests/test_openf1.py::test_session_schema PASSED                         [ 36%]
+tests/test_openf1.py::test_drivers_count_and_unique_numbers PASSED       [ 38%]
+tests/test_openf1.py::test_driver_acronyms_unique_and_three_letters PASSED [ 41%]
+tests/test_openf1.py::test_two_drivers_per_team PASSED                   [ 44%]
+tests/test_openf1.py::test_driver_country_code_populated XFAIL (Defe...) [ 47%]
+tests/test_openf1.py::test_laps_volume PASSED                            [ 50%]
+tests/test_openf1.py::test_lap_durations_positive_and_plausible PASSED   [ 52%]
+tests/test_openf1.py::test_no_duplicate_driver_lap_records PASSED        [ 55%]
+tests/test_openf1.py::test_sector_times_sum_to_lap_duration PASSED       [ 58%]
+tests/test_openf1.py::test_fastest_lap_belongs_to_entered_driver PASSED  [ 61%]
+tests/test_openf1.py::test_speed_trap_values_plausible PASSED            [ 63%]
+tests/test_openf1.py::test_i1_speed_completeness XFAIL (Defect F1-00...) [ 66%]
+tests/test_openf1.py::test_pit_stop_count_matches_pit_out_laps PASSED    [ 69%]
+tests/test_openf1.py::test_pit_stop_durations_sane PASSED                [ 72%]
+tests/test_openf1.py::test_stints_equal_pit_stops_plus_one PASSED        [ 75%]
+tests/test_openf1.py::test_stint_compounds_and_spans_valid PASSED        [ 77%]
+tests/test_openf1.py::test_weather_ranges PASSED                         [ 80%]
+tests/test_openf1.py::test_track_temperature_plausible XFAIL (Defect...) [ 83%]
+tests/test_openf1.py::test_race_control_categories PASSED                [ 86%]
+tests/test_openf1.py::test_positions_within_grid_size PASSED             [ 88%]
+tests/test_openf1.py::test_openf1_invalid_parameters_return_404[probe_openf1_invalid_driver] PASSED [ 91%]
+tests/test_openf1.py::test_openf1_invalid_parameters_return_404[probe_openf1_invalid_session] PASSED [ 94%]
+tests/test_openf1.py::test_openf1_invalid_parameters_return_404[probe_openf1_lap_zero] PASSED [ 97%]
+tests/test_openf1.py::test_openf1_invalid_parameters_return_404[probe_openf1_lap_999] PASSED [100%]
+
+- generated xml file: /home/hatch/workspace/testing-projects/04-f1-telemetry-data-testing/reports/junit.xml -
+- Generated html report: file:///home/hatch/workspace/testing-projects/04-f1-telemetry-data-testing/reports/report.html -
+=========================== short test summary info ============================
+XFAIL tests/test_openf1.py::test_driver_country_code_populated - Defect F1-002: country_code is null for every driver in the cached session
+XFAIL tests/test_openf1.py::test_i1_speed_completeness - Defect F1-003: i1_speed missing on >20% of laps
+XFAIL tests/test_openf1.py::test_track_temperature_plausible - Defect F1-001: one weather record has track_temperature 0.0 (sensor dropout)
+======================== 33 passed, 3 xfailed in 0.16s =========================

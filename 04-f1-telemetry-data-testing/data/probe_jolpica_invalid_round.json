@@ -1,0 +1,20 @@
+{
+ "url": "https://api.jolpi.ca/ergast/f1/2024/99/results.json",
+ "status": 200,
+ "response_time_s": 0.934,
+ "data": {
+  "MRData": {
+   "xmlns": "",
+   "series": "f1",
+   "url": "https://api.jolpi.ca/ergast/f1/2024/99/results.json",
+   "limit": "30",
+   "offset": "0",
+   "total": "0",
+   "RaceTable": {
+    "season": "2024",
+    "round": "99",
+    "Races": []
+   }
+  }
+ }
+}

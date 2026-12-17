@@ -1,0 +1,8 @@
+{
+ "url": "https://api.openf1.org/v1/laps?session_key=latest&lap_number=999",
+ "status": 404,
+ "response_time_s": 0.988,
+ "data": {
+  "detail": "No results found."
+ }
+}

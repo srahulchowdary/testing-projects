@@ -1,0 +1,8 @@
+{
+ "url": "https://api.openf1.org/v1/drivers?session_key=99999999",
+ "status": 404,
+ "response_time_s": 0.782,
+ "data": {
+  "detail": "No results found."
+ }
+}

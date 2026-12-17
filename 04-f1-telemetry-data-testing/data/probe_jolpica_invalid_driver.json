@@ -1,0 +1,19 @@
+{
+ "url": "https://api.jolpi.ca/ergast/f1/drivers/notadriver.json",
+ "status": 200,
+ "response_time_s": 1.337,
+ "data": {
+  "MRData": {
+   "xmlns": "",
+   "series": "f1",
+   "url": "https://api.jolpi.ca/ergast/f1/drivers/notadriver.json",
+   "limit": "30",
+   "offset": "0",
+   "total": "0",
+   "DriverTable": {
+    "driverId": "notadriver",
+    "Drivers": []
+   }
+  }
+ }
+}
