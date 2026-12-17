@@ -1,6 +1,6 @@
 # Testing Projects — Rahul Chowdary Sureddi
 
-Three portfolio projects demonstrating manual and automation testing skills. Built December 2026. Not yet published.
+Four portfolio projects demonstrating manual and automation testing skills. Built December 2026.
 
 ## 1. Manual Testing — E-commerce Web Application
 Folder: `01-manual-ecommerce-testing/`
