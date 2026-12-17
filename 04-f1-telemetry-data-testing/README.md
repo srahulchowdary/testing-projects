@@ -51,7 +51,6 @@ scripts/data_quality_report.py  Profiling: missing values, outliers, consistency
 scripts/build_manual_cases.py   Regenerate the manual case pack
 reports/                     pytest HTML/JUnit reports, test output, data-quality report
 defects/defect-log.md        3 defects + 3 observations with severity and evidence
-docs/interview-qa.md         Interview talking points
 data/                        Cached API snapshots with provenance
 assets/                      Charts
 ```
@@ -85,14 +84,6 @@ F1_LIVE=1 .venv/bin/python -m pytest
   suite goes red the moment a defect is fixed or changes character.
 - **Outlier judgement:** 86 slow laps (>110% of median) classified by cause
   (pit-out, traffic, safety car) instead of being blindly flagged as errors.
-
-## Interview talking points
-
-- Why championship points "failed" until sprint points were included — and why
-  investigating before logging a defect matters.
-- How cached fixtures make API tests deterministic and CI-friendly.
-- Severity vs priority using the sensor-dropout defect.
-- Full Q&A in `docs/interview-qa.md`.
 
 ## Limitations
 

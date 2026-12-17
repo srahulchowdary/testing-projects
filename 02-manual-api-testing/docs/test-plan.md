@@ -80,4 +80,4 @@ than being silently accepted.
 
 README, this test plan, 48 test cases (Excel/CSV/Markdown), Postman
 collection, executable runner script, execution log (JSON + Markdown),
-defect/observation log, test summary report, interview Q&A.
+defect/observation log, test summary report.

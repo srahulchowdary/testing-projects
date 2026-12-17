@@ -42,4 +42,4 @@ manual and automated testing.
 
 ## 6. Deliverables
 Test plan, manual cases (Excel/CSV/Markdown), automated suite + HTML/JUnit reports,
-data-quality report with charts, defect log, interview Q&A.
+data-quality report with charts, defect log.

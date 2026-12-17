@@ -55,4 +55,4 @@ Black-box manual testing. Cases designed with equivalence partitioning (valid/in
 | Single tester, no device lab | Prioritise P1; use browser device emulation for mobile widths |
 
 ## 9. Deliverables
-Test plan, scenarios, 73 test cases (Excel + CSV), RTM, 8 defect reports, test summary report, design-technique notes, interview talking points.
+Test plan, scenarios, 73 test cases (Excel + CSV), RTM, 8 defect reports, test summary report, design-technique notes.

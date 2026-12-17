@@ -118,11 +118,6 @@ Evidence from the real run is saved in `reports/` — `report.html`,
 > an instant `is_visible()` check with a retrying web-first assertion,
 > which is exactly the anti-flakiness practice described above.
 
-## Interview talking points
-See [INTERVIEW_QA.md](INTERVIEW_QA.md) for detailed answers on POM, fixtures,
-waits/flakiness, locator strategy, parametrization, reporting and CI — each
-tied to a concrete choice in this codebase.
-
 ## Project structure
 ```
 03-automation-playwright-framework/

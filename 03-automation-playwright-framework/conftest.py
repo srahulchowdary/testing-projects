@@ -1,6 +1,6 @@
 """Shared fixtures.
 
-Design choices worth explaining in an interview:
+Design choices:
 - One browser per test session (fast), but a FRESH browser context per test
   (isolated cookies/local storage, so tests cannot leak state into each other).
 - `logged_in_page` builds on `page`, so tests declare what they need and
@@ -18,7 +18,6 @@ from config import Config, proxy_settings
 from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
 
-
 @pytest.fixture(scope="session")
 def browser():
     with sync_playwright() as playwright:
@@ -30,7 +29,6 @@ def browser():
         yield browser
         browser.close()
 
-
 @pytest.fixture()
 def page(browser):
     context = browser.new_context(proxy=proxy_settings())
@@ -39,13 +37,11 @@ def page(browser):
     yield page
     context.close()
 
-
 @pytest.fixture()
 def login_page(page) -> LoginPage:
     login = LoginPage(page, Config.BASE_URL)
     login.open()
     return login
-
 
 @pytest.fixture()
 def inventory_page(page) -> InventoryPage:
@@ -56,7 +52,6 @@ def inventory_page(page) -> InventoryPage:
     inventory = InventoryPage(page, Config.BASE_URL)
     inventory.expect_loaded()
     return inventory
-
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):

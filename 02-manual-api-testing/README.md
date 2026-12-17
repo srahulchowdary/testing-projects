@@ -47,7 +47,6 @@ tester should look: **input validation and state persistence**. Highlights:
 | `results/execution-log.md` / `.json` | Timestamped evidence: status codes, response times, check-by-check results |
 | `results/test-summary-report.md` | Pass/fail metrics by method and priority, conclusion |
 | `defects/defect-log.md` | 8 bug reports + 2 observations with severity and repro steps |
-| `docs/interview-qa.md` | API testing interview Q&A grounded in this project |
 
 ## How to run it
 
@@ -74,16 +73,3 @@ negative & boundary testing · pagination testing · auth testing · defect
 reporting · test documentation (plan, cases, summary) · Python `urllib`
 for repeatable execution
 
-## Interview talking points
-
-1. "I designed 48 cases across CRUD, pagination, schema, headers and auth,
-   judging negative cases against production behaviour — so the 66.7% pass
-   rate tells a story instead of hiding one."
-2. "The most serious finding was login accepting a wrong password and
-   issuing a token — I logged it as high severity with exact repro steps."
-3. "I validated more than status codes: data types, email/URL patterns,
-   pagination maths (`total`, `per_page`, `total_pages`) and headers."
-4. "The API rate-limited at 20 requests/minute and dropped connections
-   instead of returning 429 — I throttled, retried, and documented it."
-5. "Manual testing found the issues; the Postman collection and Python
-   runner make the same checks repeatable for regression."

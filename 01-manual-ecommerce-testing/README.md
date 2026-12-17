@@ -24,13 +24,7 @@ Manual black-box testing · Excel test-case workbook with filters · RTM · defe
 | `05_Bug_Reports.md` | 8 defect reports with severity/priority and reproduction steps |
 | `06_Test_Summary_Report.md` | Metrics, coverage charts and readiness assessment |
 | `07_Test_Design_Techniques.md` | EP, BVA and decision-table examples from this project |
-| `08_Interview_QA_Talking_Points.md` | How I explain this project and manual-testing concepts in interviews |
 
 ## Test accounts (public demo credentials)
 `standard_user`, `locked_out_user`, `problem_user`, `performance_glitch_user`, `error_user`, `visual_user` — password `secret_sauce` for all.
 
-## Interview talking points
-- Why I prioritised checkout maths and session security as P1.
-- How seeded defect accounts help practise defect reporting honestly.
-- How the RTM proves coverage and catches untested requirements.
-- What I would automate first from this pack (login + happy-path purchase) and why.
